@@ -1,0 +1,220 @@
+/* ===== GLOBAL ===== */
+body {
+    padding-top: 90px;
+    background: #f8fafc;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.custom-navbar {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 1.3rem;
+}
+
+.navbar-nav .nav-link {
+    color: #e5e7eb;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #10b981;
+}
+
+.navbar-nav .nav-link.active {
+    color: #10b981;
+}
+
+.navbar .btn {
+    border-radius: 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.card-header.bg-info {
+    background: linear-gradient(135deg, #0ea5e9, #0369a1);
+}
+
+/* ===== FORM ===== */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.2rem rgba(16,185,129,0.2);
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+    background: #10b981;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #059669;
+}
+
+/* ===== RESULT CARD ===== */
+.result-card {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.price-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #10b981;
+}
+
+.actual-value {
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f1f5f9;
+}
+
+.info-label {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.info-value {
+    font-weight: bold;
+}
+
+/* ===== TABLE ===== */
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.price-table th,
+.price-table td {
+    padding: 10px;
+    text-align: center;
+}
+
+.price-table th {
+    background: #10b981;
+    color: white;
+}
+
+.price-table tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+/* ===== CHART ===== */
+.chart-container {
+    margin-top: 20px;
+}
+
+/* ===== SHARE BUTTONS ===== */
+.share-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-share {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-share:hover {
+    background: #10b981;
+}
+
+/* ===== INFO SECTION ===== */
+.info-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.info-icon {
+    font-size: 2rem;
+    color: #10b981;
+    margin-bottom: 10px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+/* ===== ANIMATION ===== */
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .share-buttons {
+        flex-direction: column;
+    }
+}

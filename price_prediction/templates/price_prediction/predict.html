@@ -1,0 +1,550 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict | Real Estate Price Prediction</title>
+
+    <!-- Bootstrap 5 CSS + JS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'price_prediction/css/style1.css' %}">
+    <style>
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+        }
+        .forecast-container {
+            margin-top: 30px;
+        }
+        .city-manual-note {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        /* New styles for Similar Properties & Fair Price Indicator */
+        .similar-properties {
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 25px;
+        }
+        .similar-properties table {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+        .similar-properties th, .similar-properties td {
+            padding: 8px;
+            vertical-align: middle;
+        }
+        .fair-price-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #f59e0b;
+        }
+        .fair-price-badge {
+            font-size: 1rem;
+            padding: 6px 12px;
+        }
+        .price-diff {
+            font-weight: 600;
+        }
+        .text-success-bright { color: #28a745; }
+        .text-danger-bright { color: #dc3545; }
+        .text-info-bright { color: #17a2b8; }
+    </style>
+</head>
+<body>
+
+    <!-- Modern Glass Navbar with SVG Logo -->
+    <nav class="navbar navbar-expand-lg custom-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" width="160" height="50">
+                    <defs>
+                        <linearGradient id="houseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffaa44"/>
+                            <stop offset="100%" stop-color="#ff5e1a"/>
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(5, 8)">
+                        <rect x="8" y="20" width="32" height="28" rx="3" fill="none" stroke="url(#houseGrad)" stroke-width="2.5"/>
+                        <polygon points="4,22 24,4 44,22" fill="none" stroke="url(#houseGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+                        <rect x="19" y="30" width="10" height="18" rx="1.5" fill="#ffaa44" opacity="0.9"/>
+                        <rect x="12" y="26" width="6" height="6" rx="1" fill="#ffaa44" opacity="0.6"/>
+                        <rect x="30" y="26" width="6" height="6" rx="1" fill="#ffaa44" opacity="0.6"/>
+                        <rect x="32" y="6" width="6" height="12" fill="none" stroke="#ff8c2e" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(50, 20)">
+                        <polyline points="0,22 12,14 24,18 36,6 48,10" fill="none" stroke="#ffaa44" stroke-width="2.8" stroke-linecap="round"/>
+                        <circle cx="36" cy="6" r="3.5" fill="#ff5e1a"/>
+                    </g>
+                    <text x="67" y="38" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="24" fill="#ffaa44" letter-spacing="-0.5">REPP</text>
+                    <text x="67" y="52" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="8" fill="#ccc" letter-spacing="1">REAL ESTATE PRICE PREDICTOR</text>
+                </svg>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/predict">
+                            <i class="fas fa-chart-line me-1"></i> Predict
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">
+                            <i class="fas fa-info-circle me-1"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">
+                            <i class="fas fa-envelope me-1"></i> Contact
+                        </a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a href="#predict-form" class="btn btn-success btn-sm px-3">
+                            Get Started
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4" id="predict-form">
+        <div class="row">
+            <!-- Form Column -->
+            <div class="col-lg-6 mb-4">
+                <div class="card animate-fadeInUp">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calculator"></i> Property Price Predictor</h3>
+                        <p>Enter property details to get accurate price prediction</p>
+                    </div>
+                    <div class="card-body">
+                        {% if error %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                        </div>
+                        {% endif %}
+
+                        <form method="POST" id="predictionForm">
+                            {% csrf_token %}
+
+                            <!-- City Tier Dropdown -->
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-city"></i> City Tier</label>
+                                <select name="city_tier" class="form-select" required>
+                                    <option value="">Select City Tier</option>
+                                    <option value="tier1">🌆 Tier 1 (Metro) – Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad</option>
+                                    <option value="tier2">🏙️ Tier 2 (Medium) – Lucknow, Nagpur, Indore, Bhopal, Coimbatore, Visakhapatnam, Surat, Jaipur, Chandigarh, Kochi</option>
+                                    <option value="tier3">🌇 Tier 3 (Small) – Mysore, Trivandrum, Guwahati, Bhubaneswar, Puri, Rourkela, Sambalpur, Cuttack, Berhampur, Dehradun, Madurai</option>
+                                </select>
+                                <small class="form-text">Prices vary significantly by city tier. Tier 1 = +50% premium, Tier 2 = baseline, Tier 3 = 30% discount.</small>
+                            </div>
+
+                            <!-- Manual City Name Input -->
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-map-marker-alt"></i> City Name (Optional)</label>
+                                <input type="text" name="city_name" class="form-control" placeholder="e.g., Bhubaneswar, Puri, Mumbai, or any other city">
+                                <small class="city-manual-note">If you enter a specific city, it will be saved with your prediction for better reference.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-vector-square"></i> Area (sq ft)</label>
+                                <input type="number" name="area" class="form-control" step="0.01" min="100" max="10000" required>
+                                <small class="form-text">Minimum 100 sq ft, maximum 10,000 sq ft</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-bed"></i> BHK</label>
+                                <select name="bhk" class="form-select" required>
+                                    <option value="">Select BHK</option>
+                                    <option value="1">1 BHK</option>
+                                    <option value="2">2 BHK</option>
+                                    <option value="3">3 BHK</option>
+                                    <option value="4">4 BHK</option>
+                                    <option value="5">5 BHK</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-bath"></i> Bathrooms</label>
+                                <select name="bath" class="form-select" required>
+                                    <option value="">Select Bathrooms</option>
+                                    <option value="1">1 Bathroom</option>
+                                    <option value="2">2 Bathrooms</option>
+                                    <option value="3">3 Bathrooms</option>
+                                    <option value="4">4+ Bathrooms</option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label"><i class="fas fa-calendar-alt"></i> Current Year</label>
+                                        <input type="number" name="current_year" class="form-control" value="2026" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label"><i class="fas fa-calendar-check"></i> Future Year</label>
+                                        <input type="number" name="future_year" class="form-control" value="2030" min="2026" max="2056" required>
+                                        <small class="form-text">Up to 30 years ahead</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100" id="submitBtn">
+                                <i class="fas fa-chart-line"></i> Predict Price
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Column -->
+            <div class="col-lg-6 mb-4">
+                {% if result %}
+                <div class="card animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card-header bg-success">
+                        <h3><i class="fas fa-chart-bar"></i> Prediction Results</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="result-card">
+                            <h5>Predicted Price for {{ future_year }}</h5>
+                            <div class="price-value">
+                                ₹ {{ result|floatformat:2|intcomma }}
+                            </div>
+                            <div class="actual-value">
+                                <i class="fas fa-chart-line"></i> Based on 8% annual growth
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <div class="info-label">Time Period</div>
+                                    <div class="info-value">{{ current_year }} – {{ future_year }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <i class="fas fa-percent"></i>
+                                    <div class="info-label">Annual Growth</div>
+                                    <div class="info-value">8%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if year_price_pairs %}
+                        <div class="price-table-container">
+                            <h5><i class="fas fa-table"></i> Year-wise Breakdown</h5>
+                            <table class="price-table">
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        <th>Predicted Price (₹)</th>
+                                        <th>Growth</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for pair in year_price_pairs %}
+                                    <tr>
+                                        <td><strong>{{ pair.year }}</strong></td>
+                                        <td>₹ {{ pair.price|floatformat:2 }}</td>
+                                        <td>
+                                            {% if pair.growth > 0 %}
+                                                <span class="text-success">+{{ pair.growth }}%</span>
+                                            {% else %}
+                                                <span class="text-secondary">—</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% endif %}
+
+                        {% if years and prices %}
+                        <div class="chart-container">
+                            <h5><i class="fas fa-chart-line"></i> Price Trend ({{ current_year }}–{{ future_year }})</h5>
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                        <script>
+                            const ctx = document.getElementById('priceChart').getContext('2d');
+                            new Chart(ctx, {
+                                type: 'line',
+                                data: {
+                                    labels: {{ years|safe }},
+                                    datasets: [{
+                                        label: 'Property Price (₹)',
+                                        data: {{ prices|safe }},
+                                        borderColor: '#10b981',
+                                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                        borderWidth: 3,
+                                        fill: true,
+                                        tension: 0.4,
+                                        pointBackgroundColor: '#10b981',
+                                        pointBorderColor: '#fff',
+                                        pointRadius: 5,
+                                        pointHoverRadius: 8
+                                    }]
+                                },
+                                options: {
+                                    responsive: true,
+                                    maintainAspectRatio: true,
+                                    plugins: {
+                                        tooltip: {
+                                            callbacks: {
+                                                label: function(context) {
+                                                    return '₹ ' + context.parsed.y.toLocaleString('en-IN');
+                                                }
+                                            }
+                                        }
+                                    },
+                                    scales: {
+                                        y: {
+                                            title: { display: true, text: 'Price (₹)' },
+                                            ticks: {
+                                                callback: function(value) {
+                                                    return '₹ ' + value.toLocaleString('en-IN');
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            });
+                        </script>
+                        {% endif %}
+
+                        {% if forecast_years and forecast_prices %}
+                        <div class="forecast-container">
+                            <h5><i class="fas fa-chart-line"></i> 20‑Year Price Forecast ({{ current_year }}–{{ forecast_years|last }})</h5>
+                            <canvas id="forecastChart"></canvas>
+                        </div>
+                        <script>
+                            const forecastCtx = document.getElementById('forecastChart').getContext('2d');
+                            new Chart(forecastCtx, {
+                                type: 'line',
+                                data: {
+                                    labels: {{ forecast_years|safe }},
+                                    datasets: [{
+                                        label: 'Projected Price (₹)',
+                                        data: {{ forecast_prices|safe }},
+                                        borderColor: '#f59e0b',
+                                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                                        borderWidth: 2,
+                                        fill: true,
+                                        tension: 0.3,
+                                        pointRadius: 0,
+                                        pointHoverRadius: 6
+                                    }]
+                                },
+                                options: {
+                                    responsive: true,
+                                    plugins: {
+                                        tooltip: {
+                                            callbacks: {
+                                                label: function(ctx) {
+                                                    return '₹ ' + ctx.raw.toLocaleString('en-IN');
+                                                }
+                                            }
+                                        }
+                                    },
+                                    scales: {
+                                        y: {
+                                            title: { display: true, text: 'Price (₹)', color: '#ccc' },
+                                            ticks: {
+                                                color: '#ccc',
+                                                callback: function(val) {
+                                                    return '₹ ' + val.toLocaleString('en-IN');
+                                                }
+                                            }
+                                        },
+                                        x: { ticks: { color: '#ccc' } }
+                                    }
+                                }
+                            });
+                        </script>
+                        {% endif %}
+
+                        <!-- SIMILAR PROPERTIES -->
+                        {% if similar_properties %}
+                        <div class="similar-properties">
+                            <h5><i class="fas fa-building me-2"></i>🏠 Similar Properties Nearby</h5>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>City Tier</th>
+                                            <th>Area (sq.ft)</th>
+                                            <th>BHK</th>
+                                            <th>Bath</th>
+                                            <th>Predicted Price (₹)</th>
+                                            <th>User</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for prop in similar_properties %}
+                                        <tr>
+                                            <td>{{ prop.get_city_tier_display }}</td>
+                                            <td>{{ prop.area }}</td>
+                                            <td>{{ prop.bhk }}</td>
+                                            <td>{{ prop.bathroom }}</td>
+                                            <td>₹ {{ prop.predicted_price|floatformat:0|intcomma }}</td>
+                                            <td>{{ prop.user.username|default:"Anonymous" }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <small class="text-muted"><i class="fas fa-chart-line"></i> Based on other users' predictions (same tier, same BHK, area ±200 sq.ft).</small>
+                        </div>
+                        {% endif %}
+
+                        <!-- FAIR PRICE INDICATOR -->
+                        <div class="fair-price-card">
+                            <h5><i class="fas fa-balance-scale me-2"></i>📊 Market Comparison</h5>
+                            {% if fair_price_badge %}
+                                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                    <div>
+                                        <span class="badge bg-{{ fair_price_badge.0 }} fair-price-badge">{{ fair_price_badge.1 }}</span>
+                                        <span class="ms-3">Your price: <strong>₹ {{ result|floatformat:0|intcomma }}</strong></span>
+                                    </div>
+                                    <div class="mt-2 mt-sm-0">
+                                        <span>Average for similar properties: <strong>₹ {{ avg_price_same|floatformat:0|intcomma }}</strong></span>
+                                        <span class="ms-3 price-diff
+                                            {% if fair_price_badge.2 > 0 %}text-danger-bright{% else %}text-success-bright{% endif %}">
+                                            {{ fair_price_badge.2|floatformat:1 }}%
+                                            {% if fair_price_badge.2 > 0 %}above{% else %}below{% endif %} market
+                                        </span>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <p class="mb-0"><i class="fas fa-chart-line"></i> Not enough data yet. Make more predictions to see market comparison!</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="share-buttons">
+                            <button class="btn-share" onclick="window.print()">
+                                <i class="fas fa-print"></i> Print Report
+                            </button>
+                            <button class="btn-share" onclick="copyToClipboard()">
+                                <i class="fas fa-copy"></i> Copy Results
+                            </button>
+                            {% if prediction_id %}
+                            <button class="btn-share" onclick="window.location.href='{% url 'download_pdf' %}?prediction_id={{ prediction_id }}'">
+                                <i class="fas fa-file-pdf"></i> Download PDF Report
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card-header bg-info">
+                        <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-section">
+                            <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+                            <h5>Smart Price Prediction</h5>
+                            <p>Our advanced algorithm analyzes property parameters to provide accurate price predictions</p>
+                        </div>
+                        <div class="info-section">
+                            <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+                            <h5>Future Value Projection</h5>
+                            <p>Predicts property value up to 30 years with 8% annual appreciation rate</p>
+                        </div>
+                        <div class="info-section">
+                            <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+                            <h5>Visual Analytics</h5>
+                            <p>Interactive charts and detailed breakdown of price trends</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; {% now "Y" %} REPP. All rights reserved. | Powered by Django & Linear Regression</p>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('predictionForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const spinner = document.getElementById('loadingSpinner');
+
+        if (form) {
+            form.addEventListener('submit', function() {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Predicting...';
+                spinner.style.display = 'block';
+            });
+        }
+
+        function copyToClipboard() {
+            let text = "🏠 REPP Property Price Prediction Report\n";
+            text += "========================================\n";
+            text += "Predicted Price: ₹{{ result|floatformat:2 }}\n";
+            text += "Time Period: {{ current_year }} – {{ future_year }}\n";
+            text += "Annual Growth: 8%\n";
+            text += "Year-wise Breakdown:\n";
+            {% for pair in year_price_pairs %}
+                text += "  {{ pair.year }}: ₹{{ pair.price|floatformat:2|intcomma }}\n";
+            {% endfor %}
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('✅ Results copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('✅ Results copied to clipboard!');
+        }
+    </script>
+</body>
+</html>

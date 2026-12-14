@@ -1,0 +1,283 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | REPP Real Estate Predictor</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #020617, #0a0f1e);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* animated particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 140, 46, 0.25);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.4; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* main glass card */
+        .glass-card {
+            background: rgba(15, 25, 45, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 40px;
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 140, 46, 0.4);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 140, 46, 0.2);
+            transition: transform 0.3s;
+            z-index: 10;
+            position: relative;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffaa44;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 140, 46, 0.4);
+        }
+
+        /* Back to Home button */
+        .home-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: #ffaa44;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 140, 46, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .home-link:hover {
+            background: #ff8c2e;
+            color: #0a0f1e;
+            border-color: transparent;
+            box-shadow: 0 0 10px #ff8c2e;
+        }
+
+        /* header */
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo i {
+            font-size: 3rem;
+            color: #ffaa44;
+            filter: drop-shadow(0 0 8px #ff8c2e);
+        }
+        .logo h2 {
+            font-size: 1.8rem;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #ffaa44, #ff6a2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* input groups */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #cbd5f0;
+            font-size: 0.9rem;
+        }
+        .input-group i {
+            margin-right: 8px;
+            color: #ffaa44;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 140, 46, 0.4);
+            border-radius: 30px;
+            font-size: 1rem;
+            color: white;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #ffaa44;
+            box-shadow: 0 0 12px rgba(255, 140, 46, 0.4);
+        }
+
+        /* button */
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(95deg, #ff8c2e, #ff5e1a);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 100, 50, 0.3);
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 100, 50, 0.6);
+            background: linear-gradient(95deg, #ffa040, #ff6a2e);
+        }
+
+        /* register link */
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+        }
+        .register-link a {
+            color: #ffaa44;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .register-link a:hover {
+            text-shadow: 0 0 5px #ff8c2e;
+            text-decoration: underline;
+        }
+
+        /* error message */
+        .error-msg {
+            background: rgba(255, 68, 68, 0.2);
+            border-left: 4px solid #ff4444;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffaaaa;
+            font-size: 0.9rem;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .glass-card {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            .home-link {
+                top: 12px;
+                left: 12px;
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- floating particles -->
+<script>
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 6 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 8 + 4}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 10000);
+    }
+    setInterval(createParticle, 300);
+</script>
+
+<div class="glass-card">
+    <!-- Back to Home button (top-left) -->
+    <a href="/" class="home-link">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <h2>REPP</h2>
+        <p>Real Estate Price Prediction</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if error %}
+            <div class="error-msg">
+                <i class="fas fa-exclamation-triangle"></i> {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-login">
+            <i class="fas fa-arrow-right-to-bracket"></i> Login
+        </button>
+
+        <div class="register-link">
+            Don't have an account? <a href="{% url 'register' %}">Create one now</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

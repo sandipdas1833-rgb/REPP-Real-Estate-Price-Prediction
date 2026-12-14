@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | REPP – Real Estate Price Prediction</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET & MAGIC THEME (same as homepage) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0f1e, #0e1a2a);
+  color: #f0f0f0;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Brick overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: repeating-linear-gradient(45deg, rgba(255,100,50,0.08) 0px, rgba(255,100,50,0.08) 2px, transparent 2px, transparent 8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 40%, rgba(255,100,50,0.15), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(16px);
+  background: rgba(10, 20, 30, 0.7);
+  border-bottom: 1px solid rgba(255, 140, 50, 0.4);
+  box-shadow: 0 0 15px rgba(255, 100, 50, 0.2);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo svg {
+  filter: drop-shadow(0 0 5px #f59e0b);
+  transition: 0.3s;
+}
+.logo:hover svg {
+  filter: drop-shadow(0 0 12px #ff8c2e);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 15px;
+  position: relative;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #ff8c2e;
+  transition: 0.3s;
+  box-shadow: 0 0 6px #ff8c2e;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: white;
+  text-shadow: 0 0 5px #ff8c2e;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.login-btn {
+  border: 1px solid #ff8c2e;
+  padding: 6px 12px;
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 140, 46, 0.1);
+}
+
+.login-btn:hover {
+  background: #ff8c2e;
+  box-shadow: 0 0 12px #ff8c2e;
+  border-color: transparent;
+}
+
+#darkToggle {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #ff8c2e;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  transition: 0.2s;
+}
+
+#darkToggle:hover {
+  background: #ff8c2e;
+  color: #0a0a0f;
+  box-shadow: 0 0 12px #ff8c2e;
+}
+
+/* MAIN CONTENT */
+.container {
+  max-width: 1000px;
+  margin: 100px auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.privacy-card {
+  background: rgba(20, 30, 45, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 140, 46, 0.5);
+  padding: 40px;
+}
+
+.privacy-card h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, #ffaa44, #ff6a2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.privacy-card .last-updated {
+  color: #aaa;
+  font-size: 0.85rem;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255,140,46,0.3);
+  padding-bottom: 15px;
+}
+
+.privacy-card h2 {
+  color: #ffaa44;
+  font-size: 1.4rem;
+  margin: 25px 0 15px;
+}
+
+.privacy-card p {
+  line-height: 1.6;
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+.privacy-card ul {
+  margin-left: 25px;
+  margin-bottom: 20px;
+}
+
+.privacy-card li {
+  color: #ccc;
+  margin: 8px 0;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(255,140,46,0.3);
+  margin-top: 40px;
+  color: #aaa;
+  position: relative;
+  z-index: 2;
+}
+
+.footer a {
+  color: #ffaa44;
+  text-decoration: none;
+  margin: 0 10px;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .privacy-card {
+    padding: 25px;
+  }
+  .privacy-card h1 {
+    font-size: 1.6rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" width="160" height="50">
+        <defs><linearGradient id="houseGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffaa44"/><stop offset="100%" stop-color="#ff5e1a"/></linearGradient></defs>
+        <g transform="translate(5,8)"><rect x="8" y="20" width="32" height="28" rx="3" fill="none" stroke="url(#houseGrad)" stroke-width="2.5"/><polygon points="4,22 24,4 44,22" fill="none" stroke="url(#houseGrad)" stroke-width="2.5"/><rect x="19" y="30" width="10" height="18" rx="1.5" fill="#ffaa44" opacity="0.9"/><rect x="12" y="26" width="6" height="6" rx="1" fill="#ffaa44" opacity="0.6"/><rect x="30" y="26" width="6" height="6" rx="1" fill="#ffaa44" opacity="0.6"/><rect x="32" y="6" width="6" height="12" fill="none" stroke="#ff8c2e" stroke-width="2"/></g>
+        <g transform="translate(50,20)"><polyline points="0,22 12,14 24,18 36,6 48,10" fill="none" stroke="#ffaa44" stroke-width="2.8"/><circle cx="36" cy="6" r="3.5" fill="#ff5e1a"/></g>
+        <text x="67" y="38" font-family="'Segoe UI', Arial" font-weight="800" font-size="24" fill="#ffaa44">REPP</text>
+        <text x="67" y="52" font-family="'Segoe UI', Arial" font-weight="600" font-size="8" fill="#ccc">MAGIC BRICKS PREDICTOR</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/predict/">Predict</a></li>
+      <li><a href="/analysis/">Analysis</a></li>
+      <li><a href="/my-predictions/">My History</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+        <span style="color: #ffaa44;">👋 {{ user.username }}</span>
+        <a href="{% url 'logout' %}" class="login-btn">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+        <a href="{% url 'register' %}" class="login-btn">Register</a>
+      {% endif %}
+      <button id="darkToggle">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PRIVACY POLICY CONTENT -->
+<div class="container">
+  <div class="privacy-card">
+    <h1>🔒 Privacy Policy</h1>
+    <div class="last-updated">Last updated: April 2026</div>
+
+    <p>At <strong>REPP (Real Estate Price Prediction)</strong>, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>We may collect the following types of information:</p>
+    <ul>
+      <li><strong>Personal Information:</strong> Name, email address, and username when you register.</li>
+      <li><strong>Property Data:</strong> City, area, BHK, bathrooms, years – used only for price prediction.</li>
+      <li><strong>Usage Data:</strong> IP address, browser type, pages visited – for improving our service.</li>
+    </ul>
+
+    <h2>2. How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Provide accurate property price predictions.</li>
+      <li>Save your prediction history (visible only to you).</li>
+      <li>Improve our machine learning model.</li>
+      <li>Respond to your queries via the contact form.</li>
+    </ul>
+
+    <h2>3. Data Storage & Security</h2>
+    <p>All data is stored in a secure SQLite/PostgreSQL database. Passwords are hashed and never stored in plain text. We use industry-standard security measures to protect your information.</p>
+
+    <h2>4. Sharing Your Information</h2>
+    <p>We do not sell, trade, or rent your personal information to third parties. Aggregated, anonymized data may be used for research or model training.</p>
+
+    <h2>5. Cookies</h2>
+    <p>We use session cookies to keep you logged in. These are essential for the website to function. No tracking cookies are used.</p>
+
+    <h2>6. Your Rights</h2>
+    <p>You can request deletion of your account and all associated data by contacting us. You may also view, update, or correct your personal information through the website.</p>
+
+    <h2>7. Third-Party Links</h2>
+    <p>Our property gallery contains external links to real estate portals (MagicBricks, 99acres, etc.). We are not responsible for their privacy practices.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy occasionally. Any changes will be posted on this page with an updated revision date.</p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy, please contact us through the <a href="/contact/" style="color:#ffaa44;">Contact page</a>.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 REPP – Real Estate Price Prediction. All rights reserved. |
+    <a href="/about/">About</a> |
+    <a href="/contact/">Contact</a> |
+    <a href="/privacy/">Privacy</a>
+  </p>
+</footer>
+
+<!-- Dark mode toggle -->
+<script>
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.onclick = () => {
+    document.body.classList.toggle('dark-mode');
+    darkToggle.innerHTML = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  };
+</script>
+
+</body>
+</html>

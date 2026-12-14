@@ -1,0 +1,5 @@
+Django>=6.1,<7.0
+numpy
+scikit-learn
+joblib
+reportlab

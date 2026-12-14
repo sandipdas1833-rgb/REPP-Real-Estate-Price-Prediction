@@ -1,0 +1,1590 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPP | Real Estate Price Prediction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --navy-light: #183b56;
+            --teal: #0f9d91;
+            --teal-dark: #087f78;
+            --ink: #172b3a;
+            --muted: #647789;
+            --line: #e4ebef;
+            --soft: #f4f8f9;
+            --white: #ffffff;
+            --shadow: 0 18px 45px rgba(16,42,67,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 42px;
+        }
+
+        .eyebrow {
+            color: var(--teal-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.2;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border-color: var(--line);
+            color: var(--navy);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--teal);
+            color: var(--teal-dark);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--teal);
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo span span {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: #536779;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--teal-dark);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-actions .btn {
+            padding: 10px 17px;
+            font-size: 13px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--navy);
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #102a43 0%, #173d56 55%, #176b6b 100%);
+            color: white;
+            padding: 95px 0 100px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -150px;
+            top: -180px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 50%;
+            right: -70px;
+            top: -100px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 23px;
+        }
+
+        .hero-label i {
+            color: #65e0c8;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(37px, 5vw, 59px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #63ddc6;
+        }
+
+        .hero-text {
+            max-width: 550px;
+            color: #d1e0e8;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .hero .btn-primary {
+            background: #20b6a5;
+        }
+
+        .hero .btn-light {
+            background: rgba(255,255,255,.1);
+            border-color: rgba(255,255,255,.35);
+            color: white;
+        }
+
+        .hero .btn-light:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 22px;
+            border: 5px solid rgba(255,255,255,.15);
+            box-shadow: 0 25px 60px rgba(0,0,0,.25);
+        }
+
+        .floating-card {
+            position: absolute;
+            left: -28px;
+            bottom: 25px;
+            background: white;
+            color: var(--navy);
+            padding: 17px 20px;
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            min-width: 190px;
+        }
+
+        .floating-card small {
+            color: var(--muted);
+            display: block;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .floating-card strong {
+            font-size: 20px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .floating-card span {
+            color: var(--teal-dark);
+            font-size: 11px;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            background: white;
+            border-bottom: 1px solid var(--line);
+            padding: 23px 0;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .trust-item i {
+            color: var(--teal);
+            font-size: 22px;
+        }
+
+        .trust-item strong {
+            display: block;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .trust-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: var(--soft);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            transition: .25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: #c9e8e4;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            background: #e8f7f5;
+            color: var(--teal-dark);
+            font-size: 21px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .step-number {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FEATURED PROPERTIES */
+
+        .featured-listings {
+            background: var(--soft);
+        }
+
+        .listing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .listing-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .25s ease;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .listing-image {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .listing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .listing-card:hover .listing-image img {
+            transform: scale(1.06);
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            background: white;
+            color: var(--navy);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .listing-content {
+            padding: 17px;
+        }
+
+        .listing-location {
+            color: var(--teal-dark);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .listing-title {
+            color: var(--navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .listing-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            color: var(--muted);
+            font-size: 11px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .listing-details i {
+            color: var(--teal);
+            margin-right: 4px;
+        }
+
+        .listing-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 14px;
+        }
+
+        .listing-price small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .listing-price strong {
+            color: var(--navy);
+            font-size: 17px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .listing-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f7f5;
+            color: var(--teal-dark);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .listing-action:hover {
+            background: var(--teal);
+            color: white;
+        }
+
+        .listing-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* GALLERY */
+
+        .gallery-section {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: 270px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 22px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,.68));
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+        }
+
+        .gallery-overlay p {
+            font-size: 12px;
+            color: #e4e9ed;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 75px 0;
+            background: linear-gradient(110deg, #102a43, #176b6b);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 14px;
+        }
+
+        .cta-section p {
+            max-width: 620px;
+            margin: 0 auto 25px;
+            color: #d3e2e8;
+            font-size: 14px;
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: var(--navy);
+        }
+
+        .cta-section .btn:hover {
+            background: #e8f7f5;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #0b2032;
+            color: white;
+            padding: 60px 0 22px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: #a9bdca;
+            font-size: 13px;
+            max-width: 340px;
+            margin-top: 16px;
+            line-height: 1.8;
+        }
+
+        .footer h4 {
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .footer-links a {
+            color: #a9bdca;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: #63ddc6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #91a8b8;
+            font-size: 11px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 13px;
+            margin-top: 17px;
+        }
+
+        .social-links a {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            color: white;
+            font-size: 13px;
+        }
+
+        .social-links a:hover {
+            background: var(--teal);
+        }
+
+        /* BACK TO TOP */
+
+        .back-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            background: var(--teal);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            display: none;
+            z-index: 900;
+            box-shadow: var(--shadow);
+        }
+
+        .back-top.show {
+            display: block;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .listing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                padding: 20px 5%;
+                background: white;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                max-width: 600px;
+            }
+
+            .hero-image {
+                height: 330px;
+            }
+
+            .floating-card {
+                left: 15px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-card:first-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 65px 0;
+            }
+
+            .nav-inner {
+                min-height: 68px;
+            }
+
+            .nav-links {
+                top: 68px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-actions .btn {
+                padding: 9px 11px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-text {
+                font-size: 14px;
+            }
+
+            .hero-image {
+                height: 260px;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .trust-item {
+                justify-content: flex-start;
+            }
+
+            .feature-grid,
+            .steps-grid,
+            .listing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card:first-child {
+                grid-column: auto;
+            }
+
+            .gallery-card {
+                height: 230px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="/" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-house"></i></span>
+            <span>RE<span>PP</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="/predict/">Predict Price</a>
+            <a href="/analysis/">Analysis</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <a href="/my-predictions/" class="btn btn-outline">My Predictions</a>
+                <a href="{% url 'logout' %}" class="btn btn-primary">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+            {% endif %}
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+            <div class="hero-label">
+                <i class="fa-solid fa-chart-line"></i>
+                SMART REAL ESTATE PRICE PREDICTION
+            </div>
+
+            <h1>
+                Find the Right Property at the
+                <span>Right Price.</span>
+            </h1>
+
+            <p class="hero-text">
+                Make smarter real estate decisions with REPP.
+                Predict property prices using machine learning,
+                explore property insights and plan your next investment
+                with confidence.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/predict/" class="btn btn-primary">
+                    Predict Property Price
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#how-it-works" class="btn btn-light">
+                    <i class="fa-solid fa-circle-play"></i>
+                    How It Works
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=85"
+                alt="Modern luxury house">
+
+            <div class="floating-card">
+                <small><i class="fa-solid fa-brain"></i> ML Powered Prediction</small>
+                <strong>Smart Insights</strong>
+                <span>Make informed property decisions</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <i class="fa-solid fa-brain"></i>
+            <div>
+                <strong>Machine Learning</strong>
+                <span>Linear Regression Model</span>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-chart-pie"></i>
+            <div>
+                <strong>Property Insights</strong>
+                <span>Understand estimated values</span>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <div>
+                <strong>Prediction Reports</strong>
+                <span>Save and review your results</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="section features" id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Why Choose REPP?</div>
+            <h2>Everything You Need for Smarter Property Decisions</h2>
+            <p>
+                Explore useful tools that help you understand property
+                prices and make better-informed decisions.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-house-circle-check"></i>
+                </div>
+                <h3>Price Prediction</h3>
+                <p>
+                    Estimate property prices using property details
+                    and a machine learning model.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <h3>Price Analysis</h3>
+                <p>
+                    Understand estimated property values through
+                    visual charts and useful insights.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-bookmark"></i>
+                </div>
+                <h3>Save Predictions</h3>
+                <p>
+                    Keep your prediction history organized
+                    and revisit your previous results.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <h3>PDF Reports</h3>
+                <p>
+                    Generate downloadable PDF reports
+                    for your property predictions.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3>Explore Properties</h3>
+                <p>
+                    Explore property information and compare
+                    different property options.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3>Personal Account</h3>
+                <p>
+                    Register and manage your property prediction
+                    activities from your account.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Simple Process</div>
+            <h2>How REPP Works</h2>
+            <p>
+                Get an estimated property price in three simple steps.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Enter Property Details</h3>
+                <p>
+                    Provide details such as location category,
+                    area, bedrooms and bathrooms.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>Machine Learning Analysis</h3>
+                <p>
+                    The trained machine learning model processes
+                    the information you provide.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Get Your Prediction</h3>
+                <p>
+                    View the estimated property price and
+                    save your prediction for future reference.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURED PROPERTIES -->
+<section class="section featured-listings" id="properties">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Property Showcase</div>
+            <h2>Explore Featured Properties</h2>
+            <p>
+                Explore sample property cards from different cities.
+                Use REPP to estimate a property's price.
+            </p>
+        </div>
+
+        <div class="listing-grid">
+
+            <!-- PROPERTY 1 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80" alt="Luxury villa">
+                    <span class="listing-badge">Luxury Villa</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Mumbai</div>
+                    <h3 class="listing-title">Luxury Villa</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 4 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 3200 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹4.8 Cr</strong>
+                        </div>
+                        <a href="https://www.magicbricks.com/" class="listing-action">Estimate Price</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 2 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Modern city apartment">
+                    <span class="listing-badge">Apartment</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Delhi</div>
+                    <h3 class="listing-title">Skyline Apartment</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 3 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 1800 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹2.2 Cr</strong>
+                        </div>
+                        <a href="https://www.99acres.com/" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 3 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Premium penthouse">
+                    <span class="listing-badge">Penthouse</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Bhubaneswar</div>
+                    <h3 class="listing-title">Premium Penthouse</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 5 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 4200 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹3.5 Cr</strong>
+                        </div>
+                       <a href="https://housing.com/" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 4 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80" alt="Garden villa">
+                    <span class="listing-badge">Villa</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Pune</div>
+                    <h3 class="listing-title">Garden Villa</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 3 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 2200 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹1.8 Cr</strong>
+                        </div>
+                       <a href="https://www.nobroker.in/" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 5 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=700&q=80" alt="Premium apartment">
+                    <span class="listing-badge">Premium Home</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Patia, Bhubaneswar</div>
+                    <h3 class="listing-title">Premium Apartment</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 3 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 1800 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹1.2 Cr</strong>
+                        </div>
+                       <a href="https://www.squareyards.com/" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 6 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=700&q=80" alt="Modern family home">
+                    <span class="listing-badge">Family Home</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Cuttack</div>
+                    <h3 class="listing-title">Modern Family Home</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 4 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 2200 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹90 L</strong>
+                        </div>
+                        <a href="https://www.proptiger.com/" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 7 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Beach villa">
+                    <span class="listing-badge">Beach Villa</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Puri</div>
+                    <h3 class="listing-title">Beach Villa</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 5 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 3500 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹2.5 Cr</strong>
+                        </div>
+                        <a href="https://www.makaan.com/" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROPERTY 8 -->
+            <article class="listing-card">
+                <div class="listing-image">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="Modern steel city home">
+                    <span class="listing-badge">Modern Home</span>
+                </div>
+                <div class="listing-content">
+                    <div class="listing-location"><i class="fa-solid fa-location-dot"></i> Rourkela</div>
+                    <h3 class="listing-title">Steel City Home</h3>
+                    <div class="listing-details">
+                        <span><i class="fa-solid fa-bed"></i> 3 BHK</span>
+                        <span><i class="fa-solid fa-ruler-combined"></i> 1600 sq.ft</span>
+                    </div>
+                    <div class="listing-bottom">
+                        <div class="listing-price">
+                            <small>Sample reference price</small>
+                            <strong>₹65 L</strong>
+                        </div>
+                       <a href="https://www.olx.in/property" class="listing-action" target="_blank" rel="noopener noreferrer">Explore Properties</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="listing-note">
+            Note: These are illustrative sample properties and prices for display purposes only.
+            They are not verified live listings or current market quotations.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- GALLERY -->
+<section class="section gallery-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Discover Spaces</div>
+            <h2>Find Inspiration for Your Dream Home</h2>
+            <p>
+                Explore different styles of homes and imagine
+                the possibilities for your next property.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Contemporary living room">
+                <div class="gallery-overlay">
+                    <div>
+                        <h3>Modern Living</h3>
+                        <p>Comfort meets contemporary design</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Modern house exterior">
+                <div class="gallery-overlay">
+                    <div>
+                        <h3>Elegant Architecture</h3>
+                        <p>Beautiful homes and spaces</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Premium home interior">
+                <div class="gallery-overlay">
+                    <div>
+                        <h3>Premium Interiors</h3>
+                        <p>Designed for better living</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Estimate Your Property Price?</h2>
+        <p>
+            Enter your property details and explore an estimated
+            price using the REPP machine learning prediction system.
+        </p>
+
+        <a href="/predict/" class="btn">
+            Start Price Prediction
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="/" class="logo" style="color:white;">
+                    <span class="logo-icon"><i class="fa-solid fa-house"></i></span>
+                    <span>RE<span>PP</span></span>
+                </a>
+
+                <p>
+                    REPP – Real Estate Price Prediction System.
+                    A machine learning-based project designed to
+                    help users explore estimated property prices
+                    and make informed decisions.
+                </p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/predict/">Predict Price</a>
+                    <a href="/analysis/">Analysis</a>
+                    <a href="/about/">About REPP</a>
+                    <a href="/contact/">Contact</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Account</h4>
+                <div class="footer-links">
+                    {% if user.is_authenticated %}
+                        <a href="/my-predictions/">My Predictions</a>
+                        <a href="{% url 'logout' %}">Logout</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Login</a>
+                        <a href="{% url 'register' %}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 REPP. All rights reserved.</span>
+            <span>Real Estate Price Prediction System</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+
+<!-- JAVASCRIPT -->
+<script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+
+        const icon = menuToggle.querySelector("i");
+
+        if (navLinks.classList.contains("open")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-xmark");
+        } else {
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        }
+    });
+
+    // Close mobile menu after clicking a link
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.querySelector("i").classList.remove("fa-xmark");
+            menuToggle.querySelector("i").classList.add("fa-bars");
+        });
+    });
+
+    // Back to top button
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 350) {
+            backTop.classList.add("show");
+        } else {
+            backTop.classList.remove("show");
+        }
+    });
+
+    backTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+</script>
+
+</body>
+</html>

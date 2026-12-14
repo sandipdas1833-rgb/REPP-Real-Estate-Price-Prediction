@@ -1,0 +1,379 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | REPP – Real Estate Price Prediction</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1e, #0e1a2a);
+            color: #f0f0f0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Brick overlay (magic bricks) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(45deg, rgba(255,100,50,0.08) 0px, rgba(255,100,50,0.08) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255,100,50,0.15), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== NAVBAR (identical to homepage) ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(16px);
+            background: rgba(10, 20, 30, 0.7);
+            border-bottom: 1px solid rgba(255, 140, 50, 0.4);
+            box-shadow: 0 0 15px rgba(255, 100, 50, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo svg {
+            filter: drop-shadow(0 0 5px #f59e0b);
+            transition: 0.3s;
+        }
+        .logo:hover svg {
+            filter: drop-shadow(0 0 12px #ff8c2e);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ddd;
+            font-size: 15px;
+            position: relative;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #ff8c2e;
+            transition: 0.3s;
+            box-shadow: 0 0 6px #ff8c2e;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: white;
+            text-shadow: 0 0 5px #ff8c2e;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-btn {
+            border: 1px solid #ff8c2e;
+            padding: 6px 12px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            transition: 0.2s;
+            background: rgba(255, 140, 46, 0.1);
+        }
+
+        .login-btn:hover {
+            background: #ff8c2e;
+            box-shadow: 0 0 12px #ff8c2e;
+            border-color: transparent;
+        }
+
+        #darkToggle {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #ff8c2e;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            transition: 0.2s;
+        }
+
+        #darkToggle:hover {
+            background: #ff8c2e;
+            color: #0a0a0f;
+            box-shadow: 0 0 12px #ff8c2e;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .about-hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ffaa44, #ff6a2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-box {
+            background: rgba(20, 30, 45, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 140, 46, 0.4);
+            border-radius: 28px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .about-box h2 {
+            color: #ffaa44;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .about-box p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .about-card {
+            background: rgba(20, 30, 45, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 140, 46, 0.4);
+            border-radius: 28px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffaa44;
+            box-shadow: 0 0 20px rgba(255,140,46,0.3);
+        }
+
+        .about-card h3 {
+            color: #ffaa44;
+            margin-bottom: 10px;
+        }
+
+        .about-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .about-list li {
+            background: rgba(0,0,0,0.4);
+            padding: 8px 16px;
+            border-radius: 40px;
+            border-left: 3px solid #ff8c2e;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(255,140,46,0.3);
+            margin-top: 40px;
+            color: #aaa;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" width="160" height="50">
+        <defs>
+          <linearGradient id="houseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffaa44"/>
+            <stop offset="100%" stop-color="#ff5e1a"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(5, 8)">
+          <rect x="8" y="20" width="32" height="28" rx="3" fill="none" stroke="url(#houseGrad)" stroke-width="2.5"/>
+          <polygon points="4,22 24,4 44,22" fill="none" stroke="url(#houseGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="19" y="30" width="10" height="18" rx="1.5" fill="#ffaa44" opacity="0.9"/>
+          <rect x="12" y="26" width="6" height="6" rx="1" fill="#ffaa44" opacity="0.6"/>
+          <rect x="30" y="26" width="6" height="6" rx="1" fill="#ffaa44" opacity="0.6"/>
+          <rect x="32" y="6" width="6" height="12" fill="none" stroke="#ff8c2e" stroke-width="2"/>
+        </g>
+        <g transform="translate(50, 20)">
+          <polyline points="0,22 12,14 24,18 36,6 48,10" fill="none" stroke="#ffaa44" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="36" cy="6" r="3.5" fill="#ff5e1a"/>
+        </g>
+        <text x="67" y="38" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="24" fill="#ffaa44" letter-spacing="-0.5">REPP</text>
+        <text x="67" y="52" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="8" fill="#ccc" letter-spacing="1">REAL ESTATE PRICE PREDICTOR</text>
+      </svg>
+    </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict/">Predict</a></li>
+            <li><a href="/analysis/">Analysis</a></li>
+            <li><a class="active" href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <span style="color: #ffaa44;">👋 {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="login-btn">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="login-btn">Login</a>
+                <a href="{% url 'register' %}" class="login-btn">Register</a>
+            {% endif %}
+            <button id="darkToggle">🌙</button>
+        </div>
+    </div>
+</nav>
+
+<section class="about-hero">
+    <h1>AI Powered Real Estate Price Prediction</h1>
+    <p>Accurate. Fast. Reliable. Built using Machine Learning & Django.</p>
+</section>
+
+<div class="about-container">
+    <div class="about-box">
+        <h2>About This Project</h2>
+        <p>This Real Estate Price Prediction system uses Machine Learning algorithms to predict property prices based on location, area, number of bedrooms, bathrooms and other important features.</p>
+        <p>The goal of this project is to provide accurate property valuation to help buyers, sellers, investors and real estate professionals make data-driven decisions.</p>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <i class="fas fa-brain" style="font-size: 2.5rem; color: #ffaa44; margin-bottom: 10px; display: inline-block;"></i>
+            <h3>Machine Learning</h3>
+            <p>Trained using real-world housing datasets to provide accurate predictions.</p>
+        </div>
+        <div class="about-card">
+            <i class="fab fa-django" style="font-size: 2.5rem; color: #ffaa44; margin-bottom: 10px; display: inline-block;"></i>
+            <h3>Django Framework</h3>
+            <p>Powerful backend architecture ensuring secure and fast operations.</p>
+        </div>
+        <div class="about-card">
+            <i class="fas fa-laptop-code" style="font-size: 2.5rem; color: #ffaa44; margin-bottom: 10px; display: inline-block;"></i>
+            <h3>Modern UI</h3>
+            <p>Clean, responsive and professional user interface .</p>
+        </div>
+    </div>
+
+    <div class="about-box">
+        <h2>Key Features</h2>
+        <ul class="about-list">
+            <li>Real-time house price prediction</li>
+            <li>Machine learning powered model</li>
+            <li>User friendly interface</li>
+            <li>Prediction history tracking</li>
+            <li>Secure database storage</li>
+            <li>Interactive city map</li>
+            <li>Dark mode support</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 REPP | Real Estate Price Prediction </p>
+</footer>
+
+<script>
+    // Dark mode toggle
+    const darkToggle = document.getElementById('darkToggle');
+    darkToggle.onclick = () => {
+        document.body.classList.toggle('dark-mode');
+        darkToggle.innerHTML = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    };
+</script>
+
+</body>
+</html>
