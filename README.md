@@ -1,58 +1,127 @@
+# REPP – Real Estate Price Prediction System
 
-# REPP - Real Estate Price Prediction System
+A Django-based web application that predicts real estate property prices using Machine Learning.
 
-## About
-REPP is a web-based Real Estate Price Prediction System developed using Python and Django. It uses Machine Learning (Linear Regression) to estimate property prices based on property details.
+## About the Project
+
+REPP (Real Estate Price Prediction System) helps users estimate property prices based on property details such as location, area, number of bedrooms, and bathrooms.
+
+The application uses a Linear Regression model to generate estimated property prices.
 
 ## Features
+
 - User Registration and Login
 - Real Estate Price Prediction
-- Linear Regression Machine Learning Model
-- Save Previous Predictions
-- Search Prediction History
+- Machine Learning-based Price Estimation
+- Save and View Previous Predictions
+- Property Cost Comparison
+- Property Analysis
 - PDF Report Generation
 - User Profile Management
-- Responsive User Interface
+- Contact Page
+- Django Admin Panel
 
 ## Technologies Used
+
 - Python
 - Django
 - Machine Learning
 - Scikit-learn
 - NumPy
-- Joblib
 - SQLite
-- HTML
-- CSS
-- Bootstrap 5
+- HTML5
+- CSS3
 - JavaScript
+- Bootstrap 5
+- Joblib
 - ReportLab
 
-## Installation
+## Machine Learning
 
-### 1. Clone Repository
-```bash
-git clone https://github.com/YOUR-USERNAME/REPP-Real-Estate-Price-Prediction.git
+The project uses Linear Regression to estimate property prices based on property-related input features.
+
+## Project Structure
+
+```text
+REPP/
+│
+├── REPP/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── price_prediction/
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── admin.py
+│   ├── train_model.py
+│   └── price_model.pkl
+│
+├── manage.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-### 2. Install Dependencies
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/sandipdas1833-rgb/REPP-Real-Estate-Price-Prediction.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd REPP-Real-Estate-Price-Prediction
+```
+
+3. Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+4. Activate the virtual environment:
+
+```bash
+venv\Scripts\activate
+```
+
+5. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run Migrations
+6. Apply migrations:
+
 ```bash
 python manage.py migrate
 ```
 
-### 4. Start Server
+7. Start the development server:
+
 ```bash
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/ in your browser.
+8. Open in your browser:
 
-## Author
-Sandip Kumar Das
+```text
+http://127.0.0.1:8000/
+```
 
-B.Tech Computer Science and Engineering
+## Developer
+
+**Sandip Kumar Das**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: https://github.com/sandipdas1833-rgb
